@@ -16,7 +16,7 @@ static char	*gnl_read(int fd, char *stash)
 	if (buffer == NULL)
 		return (gnl_free(stash));
 	bytes = 1;
-	while (gnl_find(stash, '\n') == NULL && bytes > 0)
+	while (find_sep(stash, SEPARATOR) == NULL && bytes > 0)
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		if (bytes <= 0)
@@ -47,7 +47,7 @@ char	*get_next_line(int fd)
 	if (stash == NULL)
 		return (NULL);
 	line = gnl_line(stash);
-	newline = gnl_find(stash, '\n');
+	newline = find_sep(stash, SEPARATOR);
 	rest = gnl_rest(stash);
 	if (line == NULL || (newline != NULL && newline[1] != '\0'
 			&& rest == NULL))

@@ -12,21 +12,6 @@
 
 #include "ft_printf.h"
 
-static int	emit_format_more(char specifier, va_list *args)
-{
-	if (specifier == 'x')
-		return (emit_nbr_base(va_arg(*args, unsigned int),
-				"0123456789abcdef"));
-	if (specifier == 'X')
-		return (emit_nbr_base(va_arg(*args, unsigned int),
-				"0123456789ABCDEF"));
-	if (specifier == 'p')
-		return (emit_pointer(va_arg(*args, void *)));
-	if (specifier == '%')
-		return (emit_char('%'));
-	return (-1);
-}
-
 static int	emit_format(char specifier, va_list *args)
 {
 	if (specifier == 'c')
@@ -38,7 +23,17 @@ static int	emit_format(char specifier, va_list *args)
 	if (specifier == 'u')
 		return (emit_nbr_base(va_arg(*args, unsigned int),
 				"0123456789"));
-	return (emit_format_more(specifier, args));
+	if (specifier == 'x')
+		return (emit_nbr_base(va_arg(*args, unsigned int),
+				"0123456789abcdef"));
+	if (specifier == 'X')
+		return (emit_nbr_base(va_arg(*args, unsigned int),
+				"0123456789ABCDEF"));
+	if (specifier == 'p')
+		return (emit_pointer(va_arg(*args, void *)));
+	if (specifier == '%')
+		return (emit_char('%'));
+	return (-1);
 }
 
 static int	emit_one(const char *format, int i, va_list *args)
@@ -60,7 +55,7 @@ int	ft_printf(const char *format, ...)
 	int		total;
 	int		written;
 
-	if (!format)
+	if (format == NULL)
 		return (-1);
 	va_start(args, format);
 	i = 0;

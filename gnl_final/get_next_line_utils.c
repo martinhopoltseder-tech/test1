@@ -1,6 +1,6 @@
 #include "get_next_line.h"
 
-size_t	gnl_strlen(const char *s)
+size_t	strlen(const char *s)
 {
 	size_t	i;
 
@@ -10,7 +10,7 @@ size_t	gnl_strlen(const char *s)
 	return (i);
 }
 
-const char	*gnl_find(const char *s, char c)
+const char	*find_sep(const char *s, char c)
 {
 	int	i;
 
@@ -30,7 +30,7 @@ char	*gnl_join(const char *s1, const char *s2)
 	size_t	i;
 	size_t	j;
 
-	result = malloc(gnl_strlen(s1) + gnl_strlen(s2) + 1);
+	result = malloc(strlen(s1) + strlen(s2) + 1);
 	if (result == NULL)
 		return (NULL);
 	i = 0;
@@ -56,9 +56,9 @@ char	*gnl_line(const char *s)
 	size_t	i;
 
 	len = 0;
-	while (s[len] != '\0' && s[len] != '\n')
+	while (s[len] != '\0' && s[len] != SEPARATOR)
 		len++;
-	if (s[len] == '\n')
+	if (s[len] == SEPARATOR)
 		len++;
 	line = malloc(len + 1);
 	if (line == NULL)
@@ -79,10 +79,10 @@ char	*gnl_rest(const char *s)
 	char	*rest;
 	size_t	i;
 
-	newline = gnl_find(s, '\n');
+	newline = find_sep(s, SEPARATOR);
 	if (newline == NULL || newline[1] == '\0')
 		return (NULL);
-	rest = malloc(gnl_strlen(newline + 1) + 1);
+	rest = malloc(strlen(newline + 1) + 1);
 	if (rest == NULL)
 		return (NULL);
 	i = 0;

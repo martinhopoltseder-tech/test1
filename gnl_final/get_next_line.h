@@ -8,9 +8,11 @@
 #  define BUFFER_SIZE 42
 # endif
 
+# define SEPARATOR '\n'
+
 char	*get_next_line(int fd);
-size_t	gnl_strlen(const char *s);
-const char	*gnl_find(const char *s, char c);
+size_t	strlen(const char *s);
+const char	*find_sep(const char *s, char c);
 char	*gnl_join(const char *s1, const char *s2);
 char	*gnl_line(const char *s);
 char	*gnl_rest(const char *s);
